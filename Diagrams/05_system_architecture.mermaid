@@ -1,0 +1,38 @@
+flowchart TB
+    USER([Customer / Admin])
+
+    subgraph FRONT["Frontend - React"]
+        direction TB
+        PAGES[Pages and Components]
+        ROUTER[React Router]
+        STORE[Redux Toolkit Store]
+        AXIOS[API Service - Axios]
+        PAGES --> ROUTER
+        PAGES <--> STORE
+        STORE <--> AXIOS
+    end
+
+    subgraph BACK["Backend - Node.js / Express"]
+        direction TB
+        ROUTES[API Routes]
+        MW["Authentication / Authorization<br/>Middleware"]
+        CTRL[Controllers]
+        SVC["Services - Business Logic"]
+        MODELS[Mongoose Models]
+        ROUTES --> MW --> CTRL --> SVC --> MODELS
+    end
+
+    DB[(MongoDB)]
+
+    USER --> PAGES
+    AXIOS <-->|HTTP / JSON| ROUTES
+    MODELS <-->|Database Operations| DB
+
+    classDef actor fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    classDef front fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef back fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
+    classDef db fill:#fff3e0,stroke:#ef6c00,color:#e65100
+    class USER actor
+    class PAGES,ROUTER,STORE,AXIOS front
+    class ROUTES,MW,CTRL,SVC,MODELS back
+    class DB db

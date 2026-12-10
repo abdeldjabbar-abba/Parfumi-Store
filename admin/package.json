@@ -1,0 +1,12 @@
+{
+  "name": "parfumi-admin",
+  "version": "1.0.0",
+  "description": "Parfumi admin dashboard (web). Serves the dashboard and forwards /api to the backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
