@@ -122,29 +122,17 @@ The project separates the mobile application and backend responsibilities.
 
 ## 8. Running the Application
 
-### Prerequisites
+- cd backend
+- npm install
+- npm start
 
-- Node.js and npm.
-- MongoDB connection.
-- Expo Go or an Android emulator.
-- Visual Studio Code.
 
-### Backend
+- cd admin
+- npm start
 
-Start the existing backend using its configured startup command. Make sure MongoDB is connected and the environment variables are configured.
-
-### Mobile Application
-```bash
-npm install
-```
-
-```bash
-npx expo start
-```
-
-Open the application using Expo Go or an Android emulator.
-
-Make sure the mobile API configuration points to the correct backend address. When using a physical smartphone, use the computer's local network IP address instead of `localhost`.
+- cd mobile
+- npm install
+- npx expo start
 
 ## 9. Conclusion
 
